@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Mobile Repair Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/public/css/styles.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar (Same as index.html) -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="/" class="text-2xl font-bold text-blue-600">MobileRepair</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-gray-800 hover:text-blue-600">Home</a>
+                    <a href="/services.html" class="text-gray-800 hover:text-blue-600">Services</a>
+                    <a href="/booking.html" class="text-gray-800 hover:text-blue-600">Book Repair</a>
+                </div>
+                <button class="md:hidden" id="mobile-menu-button">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="/" class="block px-3 py-2 text-gray-800 hover:text-blue-600">Home</a>
+                <a href="/services.html" class="block px-3 py-2 text-gray-800 hover:text-blue-600">Services</a>
+                <a href="/booking.html" class="block px-3 py-2 text-gray-800 hover:text-blue-600">Book Repair</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Services Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">Our Services</h1>
+                <p class="text-xl mb-8">Professional repair services for all your devices</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Filters -->
+    <section class="py-8 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button class="filter-btn active px-6 py-2 rounded-full bg-blue-600 text-white" data-filter="all">All Services</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-gray-200 hover:bg-blue-600 hover:text-white" data-filter="screen">Screen Repairs</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-gray-200 hover:bg-blue-600 hover:text-white" data-filter="battery">Battery</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-gray-200 hover:bg-blue-600 hover:text-white" data-filter="water">Water Damage</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="services-grid">
+                <!-- Screen Repairs -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden" data-category="screen">
+                    <img src="https://via.placeholder.com/400x250" alt="Screen Repair" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Screen Replacement</h3>
+                        <p class="text-gray-600 mb-4">Professional screen replacement service for all phone models</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-blue-600 font-semibold">From $79.99</span>
+                            <a href="/booking.html" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Battery Replacement -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden" data-category="battery">
+                    <img src="https://via.placeholder.com/400x250" alt="Battery Replacement" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Battery Replacement</h3>
+                        <p class="text-gray-600 mb-4">Restore your device's battery life to full capacity</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-blue-600 font-semibold">From $49.99</span>
+                            <a href="/booking.html" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Water Damage -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden" data-category="water">
+                    <img src="https://via.placeholder.com/400x250" alt="Water Damage Repair" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Water Damage Repair</h3>
+                        <p class="text-gray-600 mb-4">Professional water damage treatment and repair</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-blue-600 font-semibold">From $99.99</span>
+                            <a href="/booking.html" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center">
+                        <span class="text-lg font-semibold">How long do repairs typically take?</span>
+                        <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-answer px-6 py-4 border-t hidden">
+                        <p class="text-gray-600">Most repairs are completed within 1-2 hours. Complex repairs might take up to 24 hours.</p>
+                    </div>
+                </div>
+                <!-- Add more FAQ items -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">MobileRepair</h3>
+                    <p class="text-gray-400">Expert device repairs you can trust</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="/" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="/services.html" class="text-gray-400 hover:text-white">Services</a></li>
+                        <li><a href="/booking.html" class="text-gray-400 hover:text-white">Book Repair</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>123 Repair Street</li>
+                        <li>City, State 12345</li>
+                        <li>Phone: (555) 123-4567</li>
+                        <li>Email: info@mobilerepair.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white">
+                            <span class="sr-only">Facebook</span>
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18.77,7.46H14.5V5.9a.9.9,0,0,1,.94-.85h3.03V0H14.74C10.8,0,9.67,2.31,9.67,5.47V7.46H6.23v5h3.44V24h5.13V12.46h4.1Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/public/js/main.js"></script>
+</body>
+</html> 

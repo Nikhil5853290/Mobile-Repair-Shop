@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Repair - FixMaster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#d946ef',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-2xl font-bold text-primary">FixMaster</span>
+                </a>
+
+                <div class="hidden md:flex space-x-8">
+                    <a href="/" class="text-gray-700 hover:text-primary">Home</a>
+                    <a href="/services.html" class="text-gray-700 hover:text-primary">Services</a>
+                    <a href="/about.html" class="text-gray-700 hover:text-primary">About</a>
+                    <a href="/contact.html" class="text-gray-700 hover:text-primary">Contact</a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="/login.html" class="text-primary font-semibold">Login</a>
+                    <a href="/signup.html" class="bg-primary text-white px-6 py-2 rounded-full hover:bg-primary/90 transition">Sign Up</a>
+                </div>
+
+                <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="/" class="block py-2 text-gray-700">Home</a>
+                <a href="/services.html" class="block py-2 text-gray-700">Services</a>
+                <a href="/about.html" class="block py-2 text-gray-700">About</a>
+                <a href="/contact.html" class="block py-2 text-gray-700">Contact</a>
+                <a href="/login.html" class="block py-2 text-primary font-semibold">Login</a>
+                <a href="/signup.html" class="block py-2 text-primary font-semibold">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Form -->
+    <div class="min-h-screen pt-20 pb-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto">
+                <h1 class="text-3xl font-bold text-center mb-8">Book a Repair Service</h1>
+                
+                <!-- Progress Steps -->
+                <div class="flex items-center justify-between mb-8">
+                    <div class="flex-1">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-semibold">1</div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-900">Device Selection</p>
+                                <p class="text-sm text-gray-500">Choose your device type</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-gray-200 text-gray-700 rounded-full flex items-center justify-center font-semibold">2</div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-900">Issue Details</p>
+                                <p class="text-sm text-gray-500">Describe the problem</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-gray-200 text-gray-700 rounded-full flex items-center justify-center font-semibold">3</div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-900">Schedule</p>
+                                <p class="text-sm text-gray-500">Pick date & time</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Steps -->
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <!-- Step 1: Device Selection -->
+                    <div id="step-1" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <button class="device-type-btn p-6 border-2 border-gray-200 rounded-lg text-center hover:border-primary focus:outline-none focus:border-primary transition-colors">
+                                <svg class="w-12 h-12 mx-auto text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                </svg>
+                                <p class="mt-4 font-medium">Smartphone</p>
+                                <p class="text-sm text-gray-500">iPhone, Android & more</p>
+                            </button>
+
+                            <button class="device-type-btn p-6 border-2 border-gray-200 rounded-lg text-center hover:border-primary focus:outline-none focus:border-primary transition-colors">
+                                <svg class="w-12 h-12 mx-auto text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                <p class="mt-4 font-medium">Laptop</p>
+                                <p class="text-sm text-gray-500">All brands supported</p>
+                            </button>
+
+                            <button class="device-type-btn p-6 border-2 border-gray-200 rounded-lg text-center hover:border-primary focus:outline-none focus:border-primary transition-colors">
+                                <svg class="w-12 h-12 mx-auto text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                </svg>
+                                <p class="mt-4 font-medium">Tablet</p>
+                                <p class="text-sm text-gray-500">iPad & Android tablets</p>
+                            </button>
+                        </div>
+
+                        <div class="flex justify-end mt-8">
+                            <button onclick="nextStep(2)" class="bg-primary text-white px-8 py-3 rounded-lg hover:bg-primary/90 transition">
+                                Continue
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Issue Details (Initially Hidden) -->
+                    <div id="step-2" class="hidden space-y-6">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Device Brand</label>
+                                <select class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary">
+                                    <option value="">Select brand</option>
+                                    <option value="apple">Apple</option>
+                                    <option value="samsung">Samsung</option>
+                                    <option value="oneplus">OnePlus</option>
+                                    <option value="xiaomi">Xiaomi</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Device Model</label>
+                                <input type="text" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary" placeholder="e.g. iPhone 13 Pro">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Issue Type</label>
+                                <select class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary">
+                                    <option value="">Select issue</option>
+                                    <option value="screen">Screen Damage</option>
+                                    <option value="battery">Battery Replacement</option>
+                                    <option value="water">Water Damage</option>
+                                    <option value="software">Software Issue</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Additional Details</label>
+                                <textarea class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary" rows="4" placeholder="Please describe the issue in detail..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between mt-8">
+                            <button onclick="prevStep(1)" class="text-gray-600 px-8 py-3 rounded-lg hover:bg-gray-100 transition">
+                                Back
+                            </button>
+                            <button onclick="nextStep(3)" class="bg-primary text-white px-8 py-3 rounded-lg hover:bg-primary/90 transition">
+                                Continue
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Schedule (Initially Hidden) -->
+                    <div id="step-3" class="hidden space-y-6">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Date</label>
+                                <input type="text" id="date-picker" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary" placeholder="Select date">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Time</label>
+                                <select class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary">
+                                    <option value="">Select time slot</option>
+                                    <option value="morning">Morning (9 AM - 12 PM)</option>
+                                    <option value="afternoon">Afternoon (12 PM - 3 PM)</option>
+                                    <option value="evening">Evening (3 PM - 6 PM)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Service Type</label>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <button class="service-type-btn p-4 border-2 border-gray-200 rounded-lg text-center hover:border-primary focus:outline-none focus:border-primary transition-colors">
+                                        <svg class="w-8 h-8 mx-auto text-gray-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                        </svg>
+                                        <p class="font-medium">In-Store Service</p>
+                                        <p class="text-sm text-gray-500">Visit our store</p>
+                                    </button>
+
+                                    <button class="service-type-btn p-4 border-2 border-gray-200 rounded-lg text-center hover:border-primary focus:outline-none focus:border-primary transition-colors">
+                                        <svg class="w-8 h-8 mx-auto text-gray-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        </svg>
+                                        <p class="font-medium">Doorstep Service</p>
+                                        <p class="text-sm text-gray-500">We come to you</p>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="address-section" class="hidden space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Complete Address</label>
+                                    <textarea class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary" rows="3" placeholder="House/Flat No., Street Name, Area"></textarea>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">City</label>
+                                        <input type="text" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary" value="Ranchi" readonly>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">State</label>
+                                        <input type="text" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary" value="Jharkhand" readonly>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Landmark (Optional)</label>
+                                    <input type="text" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary" placeholder="Any nearby landmark">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Pincode</label>
+                                    <input type="text" class="w-full rounded-lg border-gray-300 focus:border-primary focus:ring-primary" placeholder="Enter 6-digit pincode" maxlength="6" pattern="[0-9]{6}">
+                                    <p class="text-sm text-gray-500 mt-1">Service available in Ranchi (834001-834009)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between mt-8">
+                            <button onclick="prevStep(2)" class="text-gray-600 px-8 py-3 rounded-lg hover:bg-gray-100 transition">
+                                Back
+                            </button>
+                            <button onclick="submitForm()" class="bg-primary text-white px-8 py-3 rounded-lg hover:bg-primary/90 transition">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        // Initialize date picker
+        flatpickr("#date-picker", {
+            minDate: "today",
+            dateFormat: "Y-m-d",
+            disable: [
+                function(date) {
+                    // Disable Sundays
+                    return date.getDay() === 0;
+                }
+            ]
+        });
+
+        // Step navigation
+        function nextStep(step) {
+            document.querySelectorAll('[id^="step-"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+            
+            // Update progress indicators
+            document.querySelectorAll('.w-10').forEach((el, index) => {
+                if (index < step) {
+                    el.classList.remove('bg-gray-200', 'text-gray-700');
+                    el.classList.add('bg-primary', 'text-white');
+                }
+            });
+        }
+
+        function prevStep(step) {
+            document.querySelectorAll('[id^="step-"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+            
+            // Update progress indicators
+            document.querySelectorAll('.w-10').forEach((el, index) => {
+                if (index >= step) {
+                    el.classList.remove('bg-primary', 'text-white');
+                    el.classList.add('bg-gray-200', 'text-gray-700');
+                }
+            });
+        }
+
+        // Device type selection
+        document.querySelectorAll('.device-type-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.device-type-btn').forEach(b => {
+                    b.classList.remove('border-primary', 'bg-primary/5');
+                });
+                btn.classList.add('border-primary', 'bg-primary/5');
+            });
+        });
+
+        // Service type selection
+        document.querySelectorAll('.service-type-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.service-type-btn').forEach(b => {
+                    b.classList.remove('border-primary', 'bg-primary/5');
+                });
+                btn.classList.add('border-primary', 'bg-primary/5');
+                
+                // Show/hide address section based on service type
+                const addressSection = document.getElementById('address-section');
+                if (btn.textContent.includes('Doorstep')) {
+                    addressSection.classList.remove('hidden');
+                } else {
+                    addressSection.classList.add('hidden');
+                }
+            });
+        });
+
+        // Form submission
+        function submitForm() {
+            // Add your form submission logic here
+            alert('Booking submitted successfully! We will contact you shortly.');
+            window.location.href = '/';
+        }
+    </script>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html> 
